@@ -38,6 +38,6 @@ Finally, relations work ina similar way, with the difference that rdf2pg require
 
 The reason for using the split of identifiers first and details afterwards depends on the fact that this is an efficient way for rdf2pg to work: it first fetches the entity's identifiers quickly, then it works on the details for each of entity/URI in parallel, using the detail queries.  
 
-**Note: in examples and code, you will often read IRI in place of URIs, to reflect the fact that 
+*Note: in examples and code, you will often read IRI in place of URIs, to reflect the fact that 
 the latter are a more general form of universal [identifiers](REF). For practical purposes, 
-consider the two concepts almost interchangeable.**  
+consider the two concepts almost interchangeable.*  
