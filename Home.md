@@ -38,10 +38,10 @@ Those mapping rules can be defined with nothing but SPARQL, as the next figure s
 
 <img src = "mapping-sparql.png" alt = "rdf2pg architecture" width = '90%'/>
 
-## rdf2pg Architecture
-## Spring-based Configurations
+## Where to go from here
 
-# Details about RDF Mapping
-# The rdf2neo Converter
-# The rdf2graphml Converter
-## gremlin and TinkerPop support
+* [Spring-based Configuration](Spring-based-Configuration)
+* [Details about the RDF Mapping](Details-about-RDF-Mapping)
+* [The rdf2neo Converter](The-rdf2neo-Converter)
+* [The rdf2graphml Converter](The-rdf2graphml-Converter)
+* [rdf2pg Architecture](rdf2pg-Architecture)
