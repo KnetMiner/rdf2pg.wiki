@@ -38,6 +38,8 @@ Those mapping rules can be defined with nothing but SPARQL, as the next figure s
 
 <img src = "mapping-sparql.png" alt = "rdf2pg architecture" width = '90%'/>
 
+As you can see... TODO.
+
 ## Where to go from here
 
 * [Spring-based Configuration](Spring-based-Configuration)
