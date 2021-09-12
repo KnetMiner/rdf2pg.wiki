@@ -41,7 +41,7 @@ Those mapping rules can be defined with nothing but SPARQL, as the next figure s
 ## rdf2pg Architecture
 ## Spring-based Configurations
 
-# Details on RDF Mapping
+# Details about RDF Mapping
 # The rdf2neo Converter
 # The rdf2graphml Converter
 ## gremlin and TinkerPop support
