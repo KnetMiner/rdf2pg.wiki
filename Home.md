@@ -22,27 +22,10 @@ similar Neo4j databases. Later, we generalised the tool to support conversions t
 databases and PG formats, and implemented an [rdf2graphml tool][REF], to support the needs of 
 [TODO: Carlos affiliation].
 
-## Mapping RDF to PG using SPARQL
-
-Contrary to other tools [REF], rdf2pg allows for custom mapping from RDF patterns (eg, based on OWL 
-or RDFS ontologies), to a proerty graph model. The concept is shown in the figure below, taken from 
-[REF].  
-
-<img src = "mapping-concept.png" alt = "rdf2pg architecture" width = '90%'/>
-
-As you can see, "canonical" mappings (eg, an RDF resource becomes a PG node, its `rdf:type` is used 
-to build the node's label) can be mixed with adaptations to your own particular RDF model (eg, our 
-`bk:relXXX` vocabulary for reified relations is mapped into PG relations with properties).  
-
-Those mapping rules can be defined with nothing but SPARQL, as the next figure shows:  
-
-<img src = "mapping-sparql.png" alt = "rdf2pg architecture" width = '90%'/>
-  
-
-As you can see... TODO.
 
 ## Where to go from here
 
+* [Mapping RDF to PG using SPARQL](Mapping-RDF-to-PG-using-SPARQL)
 * [Spring-based Configuration](Spring-based-Configuration)
 * [Details about the RDF Mapping](Details-about-RDF-Mapping)
 * [The rdf2neo Converter](The-rdf2neo-Converter)
