@@ -26,19 +26,19 @@ databases and PG formats, and implemented an [rdf2graphml tool][REF], to support
 
 Contrary to other tools [REF], rdf2pg allows for custom mapping from RDF patterns (eg, based on OWL 
 or RDFS ontologies), to a proerty graph model. The concept is shown in the figure below, taken from 
-[REF].
+[REF].  
 
 <img src = "mapping-concept.png" alt = "rdf2pg architecture" width = '90%'/>
 
 As you can see, "canonical" mappings (eg, an RDF resource becomes a PG node, its `rdf:type` is used 
 to build the node's label) can be mixed with adaptations to your own particular RDF model (eg, our 
-`bk:relXXX` vocabulary for reified relations is mapped into PG relations with properties).
+`bk:relXXX` vocabulary for reified relations is mapped into PG relations with properties).  
 
-Those mapping rules can be defined with nothing but SPARQL, as the next figure shows:
+Those mapping rules can be defined with nothing but SPARQL, as the next figure shows:  
 
 <img src = "mapping-sparql.png" alt = "rdf2pg architecture" width = '90%'/>
   
-	
+
 As you can see... TODO.
 
 ## Where to go from here
