@@ -37,7 +37,8 @@ to build the node's label) can be mixed with adaptations to your own particular 
 Those mapping rules can be defined with nothing but SPARQL, as the next figure shows:
 
 <img src = "mapping-sparql.png" alt = "rdf2pg architecture" width = '90%'/>
-
+  
+	
 As you can see... TODO.
 
 ## Where to go from here
