@@ -1,4 +1,5 @@
-The figure below shows how rdf2pg is organised.
+The figure below shows how rdf2pg is organised.  
+
 As [discussed elsewhere](Mapping-RDF-to-PG-using-SPARQL.md), the framework is based on the idea of 
 extracting PG elements from RDF by means of SPARQL queries. This is done by node processors and 
 relation processors, which run the identifier queries (eg, node's IRIs extractions). A processor 
@@ -19,7 +20,8 @@ bottleneck in SPARQL. We plan to support generic endpoints for this conversion s
 
 <img src = "rdf2pg-arch.png" alt = "rdf2pg architecture" />
 
-## Developing a New Property Graph target
+
+# Developing a New Property Graph target
 
 If you want to develop a new rdf2pg target, ie, convert to a new property graph format or graph 
 database, the following are the the main elements to consider
@@ -72,3 +74,5 @@ database, the following are the the main elements to consider
 [110]: TODO
 [120]: TODO
 [130]: TODO
+
+

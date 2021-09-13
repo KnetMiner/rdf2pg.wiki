@@ -1,5 +1,3 @@
-# Spring-based Configuration
-
 rdf2pg tools are based on [Spring beans components][10], which makes it possible to configure
 the tools for your use cases by means of Spring bean configuration files.  
 
@@ -18,8 +16,11 @@ programmatically, you can additionally/optionally use other Spring configuration
 
 [This is an example][20] for the rdf2neo tool, which refers to the [SPARQL queries][30] located in the core package, in which you can see the elements:
 
-* instances of the `ConfigItem` class, where each item usually is used to manage a particular 
-  data type (in this example, Place, People).
+* instances of the `ConfigItem` class. rdf2pg can split the conversion process into multiple 
+  independent configurations, each dealing with particular RDF subsets, with its own mapping 
+	SPARQL queries. Typically, this is used to arrange things on a per-type mapping, in this example, 
+	those are Place and People, a variant of this might be a config item managing an entire subtree
+	of classes (eg, People, Employee, Manager, etc).
 * each config item lists the SPARQL definition files for querying the types described in the 
   [mapping section](Mapping-RDF-to-PG-using-SPARQL.md), that is: `nodeIrisSparql`, `labelsSparql`, 
 	etc. rdf2pg relies on these names to know which SPARQL file is for what 

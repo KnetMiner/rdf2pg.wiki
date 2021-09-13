@@ -36,8 +36,15 @@ that are (transitive) subproperties of the known root `bk:attribute`. Both the p
 correspond to common ways node properties are encoded in RDF.  
 Finally, relations work ina similar way, with the difference that rdf2pg requires that you first list tuples of relation's URI + endpoints + relation type, and then, the relation properties.  
 
-The reason for using the split of identifiers first and details afterwards depends on the fact that this is an efficient way for rdf2pg to work: it first fetches the entity's identifiers quickly, then it works on the details for each of entity/URI in parallel, using the detail queries.  
+The reason for using the split of identifiers first and details afterwards depends on the fact that 
+this is an efficient way for rdf2pg to work: it first fetches the entity's identifiers quickly, 
+then it works on the details for each of entity/URI in parallel, using the detail queries.  
 
 *Note: in examples and code, you will often read IRI in place of URIs, to reflect the fact that 
-the latter are a more general form of universal [identifiers](REF). For practical purposes, 
+the latter are a more general form of [universal identifiers][10]. For practical purposes, 
 consider the two concepts almost interchangeable.*  
+
+[10]: https://devblast.com/b/url-uri-iri-urn
+
+## Mapping Details
+General details about mapping can be found [here](Mapping-RDF-to-PG-using-SPARQL).
