@@ -221,7 +221,9 @@ described above.
 # Order of operations and mappings
 
 As [explained elsewhere](rdf2pg-Architecture#order-of-operations), all mapped nodes are created on 
-the PG side before any PG relation. Because of 
+the PG side before any PG relation. Thanks to that, relation queries can reliably refer to the 
+same URIs used for nodes, and they will always match. This apply to nodes/relations spread 
+across different `ConfigItems`.
 
 
 # Unique URIs Constraints

@@ -1,5 +1,3 @@
-## Mapping RDF to PG using SPARQL
-
 Contrary to other tools [REF], rdf2pg allows for custom mapping from RDF patterns (eg, based on OWL 
 or RDFS ontologies), to a proerty graph model. The concept is shown in the figure below, taken from 
 [REF].  

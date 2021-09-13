@@ -1,4 +1,4 @@
-# The RDF 2 PG Converter
+# The RDF-2-PG Converter
 
 rdf2pg is a framework to convert from RDF data to labelled property graphs (PG) [REF], aiming at 
 supporting custom mapping from RDF data models to any target PG format or graph database.
@@ -23,10 +23,10 @@ databases and PG formats, and implemented an [rdf2graphml tool][REF], to support
 [TODO: Carlos affiliation].
 
 
-## Where to go from here
+# Where to go from here
 
 * [Mapping RDF to PG using SPARQL](Mapping-RDF-to-PG-using-SPARQL)
-* [Spring-based Configuration](Spring-based-Configuration)
+* [Spring-based Configuration](Sring-based-Configuration)
 * [Details about the RDF Mapping](Details-about-RDF-Mapping)
 * [The rdf2neo Converter](The-rdf2neo-Converter)
 * [The rdf2graphml Converter](The-rdf2graphml-Converter)

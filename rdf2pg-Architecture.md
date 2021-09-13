@@ -20,7 +20,6 @@ bottleneck in SPARQL. We plan to support generic endpoints for this conversion s
 
 <img src = "rdf2pg-arch.png" alt = "rdf2pg architecture" />
 
-
 # Developing a New Property Graph target
 
 If you want to develop a new rdf2pg target, ie, convert to a new property graph format or graph 
@@ -74,5 +73,3 @@ database, the following are the the main elements to consider
 [110]: TODO
 [120]: TODO
 [130]: TODO
-
-
