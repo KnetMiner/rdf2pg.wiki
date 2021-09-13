@@ -1,5 +1,3 @@
-# The RDF-2-PG Converter
-
 rdf2pg is a framework to convert from RDF data to labelled property graphs (PG) [REF], aiming at 
 supporting custom mapping from RDF data models to any target PG format or graph database.
 
