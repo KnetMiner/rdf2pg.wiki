@@ -31,3 +31,4 @@ databases and PG formats, and implemented an [rdf2graphml tool][REF], to support
 * [The rdf2neo Converter](The-rdf2neo-Converter)
 * [The rdf2graphml Converter](The-rdf2graphml-Converter)
 * [rdf2pg Architecture](rdf2pg-Architecture)
+* [Miscellanea](Miscellanea)

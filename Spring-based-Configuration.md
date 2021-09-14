@@ -30,3 +30,17 @@ programmatically, you can additionally/optionally use other Spring configuration
 
 [20]: https://github.com/Rothamsted/rdf2pg/blob/master/rdf2neo/src/test/resources/multi_config_indexing.xml
 [30]: https://github.com/Rothamsted/rdf2pg/tree/master/rdf2pg-core/src/test/resources/examples/dbpedia
+
+
+# Spring modularity
+
+Since the rdf2pg configuration files are spring bean files, you can benefit from their expressivity.
+
+For instance, you can use the [Spring import mechanism][40] to split configurations into common 
+SPARQL mapping imported by additional files that define specific details, such as Neo4j credentials.
+
+Another approach to achieve similar modularity is to inject [Java property files][50] into Spring 
+XML files.
+
+[40]: https://docs.spring.io/spring/docs/current/spring-framework-reference/core.html#beans-factory-xml-import
+[50]: https://docs.spring.io/spring/docs/current/spring-framework-reference/core.html#beans-java-combining
