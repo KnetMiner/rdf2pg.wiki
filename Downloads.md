@@ -5,12 +5,12 @@
 ## rdf2neo
 
 * [Latest Stable Release]()
-* [Latest Dev Release](https://knetminer.org/artifactory/repository/maven-snapshots/uk/ac/rothamsted/kg/rdf2neo-cli/4.0-SNAPSHOT/rdf2neo-cli-4.0-20210915.162312-40.zip)
+* [Latest Dev Release](https://knetminer.org/artifactory/repository/maven-snapshots/uk/ac/rothamsted/kg/rdf2neo-cli/4.0-SNAPSHOT/rdf2neo-cli-4.0-20210915.163040-41.zip)
 
 ## rdf2graphml
 
 * [Latest Stable Release]()
-* [Latest Dev Release](https://knetminer.org/artifactory/repository/maven-snapshots/uk/ac/rothamsted/kg/rdf2graphml-cli/4.0-SNAPSHOT/rdf2graphml-cli-4.0-20210915.162312-36.zip)
+* [Latest Dev Release](https://knetminer.org/artifactory/repository/maven-snapshots/uk/ac/rothamsted/kg/rdf2graphml-cli/4.0-SNAPSHOT/rdf2graphml-cli-4.0-20210915.163040-37.zip)
 
 ## Including rdf2pg tools in your project
 
@@ -31,7 +31,7 @@ programmatically you can point to them in your POM this way:
 	<dependency>
 		<groupId>uk.ac.rothamsted.kg</groupId>
 		<artifactId>rdf2graphml</artifactId>
-		<version>SEE POM AT https://github.com/Rothamsted/rdf2pg/blob/master/rdf2neo/pom.xml</version>
+		<version>SEE POM AT https://github.com/Rothamsted/rdf2pg/blob/master/rdf2graphml/pom.xml</version>
 	</dependency>
 ...
 	<repositories>
