@@ -5,12 +5,12 @@
 ## rdf2neo
 
 * [Latest Stable Release]()
-* [Latest Dev Release](https://knetminer.org/artifactory/repository/maven-snapshots/uk/ac/rothamsted/kg/rdf2neo-cli/4.0-SNAPSHOT/rdf2neo-cli-4.0-20210915.133550-36.zip)
+* [Latest Dev Release](https://knetminer.org/artifactory/repository/maven-snapshots/uk/ac/rothamsted/kg/rdf2neo-cli/4.0-SNAPSHOT/rdf2neo-cli-4.0-20210915.141856-37.zip)
 
 ## rdf2graphml
 
 * [Latest Stable Release]()
-* [Latest Dev Release](https://knetminer.org/artifactory/repository/maven-snapshots/uk/ac/rothamsted/kg/rdf2graphml-cli/4.0-SNAPSHOT/rdf2graphml-cli-4.0-20210915.133550-32.zip)
+* [Latest Dev Release](https://knetminer.org/artifactory/repository/maven-snapshots/uk/ac/rothamsted/kg/rdf2graphml-cli/4.0-SNAPSHOT/rdf2graphml-cli-4.0-20210915.141856-33.zip)
 
 ## Including rdf2pg tools in your project
 
@@ -51,4 +51,3 @@ The entry point to start a conversion (like the command line tools do) is
 architecture.
 
 [10]: https://github.com/Rothamsted/rdf2pg/wiki/rdf2pg-Architecture
-
