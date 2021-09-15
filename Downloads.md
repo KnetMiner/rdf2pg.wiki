@@ -4,10 +4,10 @@
 
 ## rdf2neo
 
-* [Latest Stable Release](%rdf2neoRel%)
-* [Latest Dev Release](%rdf2neoSnap%)
+* [Latest Stable Release]()
+* [Latest Dev Release](https://knetminer.org/artifactory/repository/maven-snapshots/uk/ac/rothamsted/kg/rdf2neo-cli/4.0-SNAPSHOT/rdf2neo-cli-4.0-20210915.131342-35.zip)
 
 ## rdf2graphml
 
-* [Latest Stable Release](%rdf2graphmlRel%)
-* [Latest Dev Release](%rdf2graphmlSnap%)
+* [Latest Stable Release]()
+* [Latest Dev Release](https://knetminer.org/artifactory/repository/maven-snapshots/uk/ac/rothamsted/kg/rdf2graphml-cli/4.0-SNAPSHOT/rdf2graphml-cli-4.0-20210915.131342-31.zip)
