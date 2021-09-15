@@ -25,9 +25,11 @@ databases and PG formats, and implemented an [rdf2graphml tool][REF], to support
 
 # Where to go from here
 
+* [Downloads](Downloads)
 * [Mapping RDF to PG using SPARQL](Mapping-RDF-to-PG-using-SPARQL)
 * [Spring-based Configuration](Sring-based-Configuration)
 * [Details about the RDF Mapping](Details-about-RDF-Mapping)
+* [Publications](Publications)
 * [The rdf2neo Converter](The-rdf2neo-Converter)
 * [The rdf2graphml Converter](The-rdf2graphml-Converter)
 * [rdf2pg Architecture](rdf2pg-Architecture)

@@ -23,7 +23,7 @@ bottleneck in SPARQL. We plan to support generic endpoints for this conversion s
 # Developing a New Property Graph target
 
 If you want to develop a new rdf2pg target, ie, convert to a new property graph format or graph 
-database, the following are the the main elements to consider
+database, the following are the the main elements to consider.
 
 * The rdf2pg basic elements are arranged as a [core library][10] and a 
   [command line interface core library][20]. Quite expectedly, the first contains the elements 
