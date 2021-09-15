@@ -1,3 +1,5 @@
+[WARNING]: # (Downloads.md is auto-generated from Downloads_template.md. DO NOT CHANGE the former!)
+
 # rdf2pg Tools Donwloads
 
 ## rdf2neo
