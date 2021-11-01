@@ -1,4 +1,4 @@
-# Neo4j connection
+# Neo4j connection
 The [rdf2neo][10] converter expects configuration details (in its [Spring file][30]) about the 
 Neo4j database where to send the data resulting from the RDF mapping.  
 
