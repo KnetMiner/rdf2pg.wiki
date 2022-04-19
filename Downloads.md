@@ -5,12 +5,12 @@
 ## rdf2neo
 
 * [Latest Stable Release](https://knetminer.org/artifactory/repository/maven-releases/uk/ac/rothamsted/kg/rdf2neo-cli/4.0RC1/rdf2neo-cli-4.0RC1.zip)
-* [Latest Dev Release](https://knetminer.org/artifactory/repository/maven-snapshots/uk/ac/rothamsted/kg/rdf2neo-cli/4.0.1-SNAPSHOT/rdf2neo-cli-4.0.1-20220117.151923-4.zip)
+* [Latest Dev Release](https://knetminer.org/artifactory/repository/maven-snapshots/uk/ac/rothamsted/kg/rdf2neo-cli/4.0.1-SNAPSHOT/rdf2neo-cli-4.0.1-20220419.134237-5.zip)
 
 ## rdf2graphml
 
 * [Latest Stable Release](https://knetminer.org/artifactory/repository/maven-releases/uk/ac/rothamsted/kg/rdf2graphml-cli/4.0RC1/rdf2graphml-cli-4.0RC1.zip)
-* [Latest Dev Release](https://knetminer.org/artifactory/repository/maven-snapshots/uk/ac/rothamsted/kg/rdf2graphml-cli/4.0.1-SNAPSHOT/rdf2graphml-cli-4.0.1-20220117.151923-4.zip)
+* [Latest Dev Release](https://knetminer.org/artifactory/repository/maven-snapshots/uk/ac/rothamsted/kg/rdf2graphml-cli/4.0.1-SNAPSHOT/rdf2graphml-cli-4.0.1-20220419.134237-5.zip)
 
 ## Including rdf2pg tools in your project
 
@@ -47,7 +47,24 @@ programmatically you can point to them in your POM this way:
 ```
 
 The entry point to start a conversion (like the command line tools do) is 
-[`MultiConfigPGMaker#getSpringInstance()`](TODO). See [here][10] for details on the framework
-architecture.
+[`MultiConfigPGMaker#getSpringInstance()`][10]. For instance, in order get an instance of the Neo4j converter,
+you should include the [rdf2neo][20] in your project/classpath, and then: 
 
-[10]: https://github.com/Rothamsted/rdf2pg/wiki/rdf2pg-Architecture
+```java
+try ( MultiConfigNeo4jLoader mloader = MultiConfigNeo4jLoader.getSpringInstance ( 
+  <config XML path>, MultiConfigNeo4jLoader.class );
+)
+{
+  mloader.load ( <TDB path> );
+}		
+```
+
+Where the XML configuration defines the RDF-to-PG mapping and other, target-depending aspects (eg, the Neo4j 
+connection coordinates), and the TDB path is the RDF input (as a Jena TDB database).  
+
+
+See [here][100] for details on the framework architecture.
+
+[20]: https://github.com/Rothamsted/rdf2pg/tree/master/rdf2neo
+[10]: https://github.com/Rothamsted/rdf2pg/blob/master/rdf2pg-core/src/main/java/uk/ac/rothamsted/kg/rdf2pg/pgmaker/MultiConfigPGMaker.java
+[100]: https://github.com/Rothamsted/rdf2pg/wiki/rdf2pg-Architecture
