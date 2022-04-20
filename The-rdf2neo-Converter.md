@@ -8,7 +8,7 @@ for Neo4j indexing (see below).
 This is done by configuring a bean named `neoDriver` as an instance of the Neo4j's driver class, as 
 it is shown in the [test/example files][30].
 
-[10]: TODO
+[10]: https://github.com/Rothamsted/rdf2pg/tree/master/rdf2neo
 [30]: https://github.com/Rothamsted/rdf2pg/blob/master/rdf2neo/src/test/resources/multi_config_indexing.xml
 
 
@@ -34,14 +34,20 @@ properties when defining Neo4j connection parameters:
 </bean>
 ```
 
-This way, you can inject operating system's environment variables (ie, defined like: 
-`export neo4j.boltUrl=bolt://myserver.example.com:7687/` prior to invoking rdf2neo) to have 
-configurationvalues injected with the rest of the configuration. This might be easier if you run rdf2neo (or other rdf2pg tools) from other scripts and against multiple servers.
+This way, you can inject Java properties via JVM options:
 
-[Java properties][50] are an alternative approach.
+```bash
+# This var is always understand by the JVM
+export JAVA_TOOL_OPTIONS="$JAVA_TOOL_OPTIONS -Dneo4j.boltUrl='$KNET_NEO_URL'"
+export JAVA_TOOL_OPTIONS="$JAVA_TOOL_OPTIONS -Dneo4j.user='$KNET_NEO_USR'"
+export JAVA_TOOL_OPTIONS="$JAVA_TOOL_OPTIONS -Dneo4j.password='$KNET_NEO_PWD'"
+```
+
+This might be easier if you run rdf2neo (or other rdf2pg tools) from other scripts and against multiple 
+servers. [System environment properties][50] are an alternative approach.
 
 [40]: https://github.com/Rothamsted/knetbuilder/blob/master/ondex-knet-builder/modules/neo4j-export/src/main/assembly/resources/ondex_config/config.xml
-[50]: https://docs.spring.io/spring-framework/docs/current/reference/html/core.html#beans-java-combining
+[50]: https://docs.spring.io/spring-framework/docs/current/reference/html/core.html#expressions-beandef
 
 
 # Cypher Indexes
@@ -63,9 +69,10 @@ rdf2neo expects an empty database when it is run, or at least a database where t
 relations you are going to import from RDF are not already there (e.g., no node with same URIs, or 
 no node with the same labels).
 
-You can do cleanup or pre/post processing operations against Neo4j by invoking the [Neo4j Cypher Shell][80] in scripts of yours (which will invoke rdf2neo too).
+You can do cleanup or pre/post processing operations against Neo4j by invoking the 
+[Neo4j Cypher Shell][80] in scripts of yours (which will invoke rdf2neo too).
 
-A faster alternative to reset a database is to delete its data file, but beware of 
+A faster alternative to reset a database is deleting its data files, but beware of 
 [these issues][90] with recent versions.
 
 [80]: https://neo4j.com/docs/operations-manual/current/tools/cypher-shell/

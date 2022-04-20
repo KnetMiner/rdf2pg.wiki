@@ -1,16 +1,15 @@
-In this section we are going to show abstracts from the [DBPedia example](rdf2neo/src/test/resources), which maps some example RDF downloaded from [DBPedia](http://wiki.dbpedia.org/about) into Neo4j.
+In this section we'll show abstracts from the [DBPedia example](rdf2neo/src/test/resources), which map some example RDF downloaded from [DBPedia](http://wiki.dbpedia.org/about) and used to populate Neo4j.
 
-rdf2neo allows you to define multiple configuration sets (named [`ConfigItem`](TODO) in the Spring 
-configurations). Each has a list of SPARQL mapping queries and possibly other configuration 
-elements about a logical subset of your RDF data. For instance, in the DBPedia example we have a 
-`ConfigItem` for mapping data about places and another to map data about people. While in simple 
-projects you might have just one configuration set, we allow for many because this helps with 
-keeping data subsets separated.
+rdf2neo allows you to define multiple configuration sets (named `ConfigItem`, see [here](Sring-based-Configuration)).
+Each has a list of SPARQL mapping queries and possibly other configuration elements about a logical subset of your 
+RDF data. For instance, in the DBPedia example we have a `ConfigItem` for mapping data about places and another to map data 
+about people. While in simple projects you might have just one configuration item, we allow for many because this helps with 
+keeping data subsets separated.  
 
 
 #  Node mappings
 
-RDF data can be mapped to Cypher nodes by means of the following query types. 
+RDF data can be mapped to Cypher nodes by means of the following query types.  
 
 
 ## Node URIs
@@ -39,8 +38,9 @@ resources of interest by targeting subjects or objects of given relations.
 
 ## Node labels
 
-This query is invoked for each of the URIs found by the node URIs and is parameterised over a single node URIs. 
-It should return all the labels that you want to assign to that node on the Cypher side. For instance,
+This query is invoked for each of the URIs found by the node URIs and is parameterised over a single node URIs (ie, the
+`?iri` variable in this query is replaced by the IRIs found from the listing query, and the query is invoked once per
+such IRIs). The query should return all the labels that you want to assign to that node on the Cypher side. For instance,
 
 ```sql
 #  The node list query must always project a ?label variable and must use the ?iri variable in the WHERE clause. 
@@ -66,7 +66,7 @@ WHERE
 
 ##  Node properties
 
-This works with the same mechanism (one query per node URI, the `?iri` variable bound to a specific URI) and lists all the pairs of property name + value that you want to assign to the node: 
+This works with the same mechanism (one query per node URI, the `?iri` variable bound to a specific IRI) and lists all the pairs of property name + value that you want to assign to the node: 
 
 ```sql
 #  You need to return these two variables. ?iri is bound to a constant, as above.
@@ -138,7 +138,7 @@ Cypher relations between nodes are mapped from RDF in a similar way.
 
 ##  List of relations and their types
 
-Similarly to nodes, rdf2neo needs first a list of relations to be created. These must refer to their linking nodes
+Similarly to nodes, rdf2pg needs first a list of relations to be created. These must refer to their linking nodes
 by means of the node URIs (mapped earlier via the `iri` property). This is an example for the DBPedia people resources:
 
 ```sql
@@ -150,7 +150,7 @@ SELECT DISTINCT ?iri ?type ?fromIri ?toIri
 
   # We're interested in these predicates only
   VALUES ( ?type ) {
-    ( dct:subject )
+   ( dct:subject )
 	 ( dbo:team )
 	 ( dbo:birthPlace )
   }
@@ -172,7 +172,9 @@ SELECT DISTINCT ?iri ?type ?fromIri ?toIri
 
 As you can see, we need certain properties always reported after the `SELECT` keyword. Among these, we always need the relation URI, which has to be computed for straight (non reified) triples too.
 
-Similarly to nodes, relation URIs (i.e., `?iri`) are needed by rdf2neo in order to check for their properties with the relation property query. Moreover, it is a good way to keep track of multiple statements about the same subject/predicate/property.
+Similarly to nodes, relation URIs (i.e., `?iri`) are needed by rdf2pg in order to check for their 
+properties with the relation property query. Moreover, it is a good way to keep track of multiple 
+statements about the same subject/predicate/property.
 
 
 ## Relation properties
@@ -193,7 +195,8 @@ WHERE {
 } 
 ```
 
-Once rdf2neo receives reified relations, it uses a query like this to select their properties: 
+Once rdf2neo receives reified relation tuples, each is used with query like this to select their 
+properties: 
  
 ```sql
 # You must always return these and bind ?iri below

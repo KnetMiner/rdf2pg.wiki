@@ -2,24 +2,25 @@ rdf2pg tools are based on [Spring beans components][10], which makes it possible
 the tools for your use cases by means of Spring bean configuration files.  
 
 Typical aspects that you can define in a configuration include: `.sparql` files defining the 
-PG mappings for your data and target database access details (URL, credentials).  
+RDF-to-PG mappings for your data and target database access details (URL, credentials).  
 
-Details are given in the documentation pages about the respective rdf2pg tools. Here, we show the 
-general aspects that configuration file have.  
+Details are given in the documentation pages about the respective rdf2pg tools. Here, we'll make some 
+general considerations about these files.    
 
-*Note to developers: because we're using Spring, if you're going to use our [core library](rdf2neo) 
+*Note to developers: because we're using Spring, if you're going to use our [core library][15]
 programmatically, you can additionally/optionally use other Spring configuration means, such as 
-[Java annotations](https://docs.spring.io/spring/docs/current/spring-framework-reference/core.html#beans-java)*
+[Java annotations][14].*
 
 [10]: https://docs.spring.io/spring-framework/docs/current/reference/html/core.html
-
+[12]: https://github.com/Rothamsted/rdf2pg/tree/master/rdf2pg-core
+[14]: https://docs.spring.io/spring/docs/current/spring-framework-reference/core.html#beans-java
 
 [This is an example][20] for the rdf2neo tool, which refers to the [SPARQL queries][30] located in the core package, in which you can see the elements:
 
 * instances of the `ConfigItem` class. rdf2pg can split the conversion process into multiple 
   independent configurations, each dealing with particular RDF subsets, with its own mapping 
-	SPARQL queries. Typically, this is used to arrange things on a per-type mapping, in this example, 
-	those are Place and People, a variant of this might be a config item managing an entire subtree
+	SPARQL queries. Typically, this is used to arrange things on a per-type mapping. In the mentioned example, 
+	those are Place and People. A variant of this might be a config item managing an entire subtree
 	of classes (eg, People, Employee, Manager, etc).
 * each config item lists the SPARQL definition files for querying the types described in the 
   [mapping section](Mapping-RDF-to-PG-using-SPARQL.md), that is: `nodeIrisSparql`, `labelsSparql`, 
