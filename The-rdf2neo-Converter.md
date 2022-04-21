@@ -19,17 +19,17 @@ properties when defining Neo4j connection parameters:
 
 ```xml
 <bean id = "neoDriver" 
-				class = "org.neo4j.driver.GraphDatabase" factory-method = "driver"
-				scope = "pgmakerSession">
+  class = "org.neo4j.driver.GraphDatabase" factory-method = "driver"
+	scope = "pgmakerSession">
 
 	<constructor-arg value = "#{systemProperties[ 'neo4j.boltUrl'] ?: 'bolt://127.0.0.1:7687'}" />
 
 	<constructor-arg>
-		<bean class = "org.neo4j.driver.AuthTokens" factory-method = "basic">
-			<constructor-arg value = "#{systemProperties[ 'neo4j.user'] ?: 'neo4j' }" />
-			<constructor-arg value = "#{systemProperties[ 'neo4j.password'] ?: 'test' }" />
+    <bean class = "org.neo4j.driver.AuthTokens" factory-method = "basic">
+      <constructor-arg value = "#{systemProperties[ 'neo4j.user'] ?: 'neo4j' }" />
+      <constructor-arg value = "#{systemProperties[ 'neo4j.password'] ?: 'test' }" />
 		</bean>
-	</constructor-arg>
+  </constructor-arg>
 
 </bean>
 ```
@@ -38,9 +38,9 @@ This way, you can inject Java properties via JVM options:
 
 ```bash
 # This var is always understand by the JVM
-export JAVA_TOOL_OPTIONS="$JAVA_TOOL_OPTIONS -Dneo4j.boltUrl='$KNET_NEO_URL'"
-export JAVA_TOOL_OPTIONS="$JAVA_TOOL_OPTIONS -Dneo4j.user='$KNET_NEO_USR'"
-export JAVA_TOOL_OPTIONS="$JAVA_TOOL_OPTIONS -Dneo4j.password='$KNET_NEO_PWD'"
+export JAVA_TOOL_OPTIONS="$JAVA_TOOL_OPTIONS -Dneo4j.boltUrl='bolt://someserver.in.the.net:6787'"
+export JAVA_TOOL_OPTIONS="$JAVA_TOOL_OPTIONS -Dneo4j.user='myuser'"
+export JAVA_TOOL_OPTIONS="$JAVA_TOOL_OPTIONS -Dneo4j.password='mysecretpass'"
 ```
 
 This might be easier if you run rdf2neo (or other rdf2pg tools) from other scripts and against multiple 
