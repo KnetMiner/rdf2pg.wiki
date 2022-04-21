@@ -20,15 +20,15 @@ properties when defining Neo4j connection parameters:
 ```xml
 <bean id = "neoDriver" 
   class = "org.neo4j.driver.GraphDatabase" factory-method = "driver"
-	scope = "pgmakerSession">
+  scope = "pgmakerSession">
 
-	<constructor-arg value = "#{systemProperties[ 'neo4j.boltUrl'] ?: 'bolt://127.0.0.1:7687'}" />
+  <constructor-arg value = "#{systemProperties[ 'neo4j.boltUrl'] ?: 'bolt://127.0.0.1:7687'}" />
 
-	<constructor-arg>
+  <constructor-arg>
     <bean class = "org.neo4j.driver.AuthTokens" factory-method = "basic">
       <constructor-arg value = "#{systemProperties[ 'neo4j.user'] ?: 'neo4j' }" />
       <constructor-arg value = "#{systemProperties[ 'neo4j.password'] ?: 'test' }" />
-		</bean>
+    </bean>
   </constructor-arg>
 
 </bean>
