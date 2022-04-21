@@ -108,7 +108,7 @@ ex:john a schema:Person, schema:Employee;
 
 The queries above will yield the following Cypher node:
 
-```json
+```javascript
   { 
     iri:"http://www.example.com/resources/john",
     givenName: 'John',
