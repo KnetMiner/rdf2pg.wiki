@@ -41,7 +41,7 @@ public class DefaultIri2IdConverter implements Function<String, String>
 	{
 		String prefix = IRIUtils.prefix ( iri );
 		String id = IRIUtils.lastFragment ( iri ); // possibly the whole IRI
-		return prefix == null ? id : prefix + id; // i.e., a CURIE
+		return prefix == null ? id : prefix + ":" + id; // i.e., a CURIE
 	}
 }
 ```
