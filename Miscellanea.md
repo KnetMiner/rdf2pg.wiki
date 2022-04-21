@@ -7,10 +7,10 @@ the configuration property `defaultNodeLabel`:
 ```xml
 <beans...>
   ...
-	<bean id = "defaultNodeLabel" class = "java.lang.String">
-		<constructor-arg value = "ItemNode" />		
-	</bean>
-	...
+  <bean id = "defaultNodeLabel" class = "java.lang.String">
+    <constructor-arg value = "ItemNode" />
+  </bean>
+  ...
 </beans>
 ```
 
@@ -27,7 +27,7 @@ configure it via Spring, by using the beans named `nodeLabelIdConverter`, `relat
      Must be a class implementing java.util.function.Function<String, String>, which takes a IRI and returns an identifier.
      If your class needs config values, either in the constructor or via bean setters, you can use the usual Spring syntax to pass them.  
    --> 
-	<bean id = "nodeLabelIdConverter" class = "my.package.MyCustomIdConverter" />
+  <bean id = "nodeLabelIdConverter" class = "my.package.MyCustomIdConverter" />
 </beans>
 ```
 
@@ -36,13 +36,13 @@ An example of how a new converter might be:
 ```java
 public class DefaultIri2IdConverter implements Function<String, String>
 {
-	@Override
-	public String apply ( String iri )
-	{
-		String prefix = IRIUtils.prefix ( iri );
-		String id = IRIUtils.lastFragment ( iri ); // possibly the whole IRI
-		return prefix == null ? id : prefix + ":" + id; // i.e., a CURIE
-	}
+  @Override
+  public String apply ( String iri )
+  {
+    String prefix = IRIUtils.prefix ( iri );
+    String id = IRIUtils.lastFragment ( iri ); // possibly the whole IRI
+    return prefix == null ? id : prefix + ":" + id; // i.e., a CURIE
+  }
 }
 ```
 
