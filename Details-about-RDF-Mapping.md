@@ -1,18 +1,10 @@
-In this section we'll show abstracts from the [DBPedia example](rdf2neo/src/test/resources), which map 
-some example RDF downloaded from [DBPedia](http://wiki.dbpedia.org/about) and used to populate Neo4j.
+In this section we'll show abstracts from the [DBPedia example](rdf2neo/src/test/resources), which map some example RDF downloaded from [DBPedia](http://wiki.dbpedia.org/about) and used to populate Neo4j.
 
-rdf2neo allows you to define multiple configuration sets (named `ConfigItem`, 
-see [here](Sring-based-Configuration)). Each has a list of SPARQL mapping queries and possibly other 
-configuration elements about a logical subset of your RDF data. For instance, in the DBPedia example we 
-have a `ConfigItem` for mapping data about places and another to map data about people. While in simple 
-projects you might have just one configuration item, we allow for many because this helps with 
-keeping data subsets separated.  
-
+rdf2neo allows you to define multiple configuration sets (named `ConfigItem`, see [here](Sring-based-Configuration)). Each has a list of SPARQL mapping queries and possibly other configuration elements about a logical subset of your RDF data. For instance, in the DBPedia example, we have a `ConfigItem` for mapping data about places and another to map data about people. While in simple projects you might have just one configuration item, we allow for many because this helps with keeping data subsets separated.  
 
 #  Node mappings
 
 RDF data can be mapped to Cypher nodes by means of the following query types.  
-
 
 ## Node URIs
 
@@ -35,14 +27,11 @@ WHERE
 }
 ```
 
-Typically this query will be listing instances of target classes, although you might also catch 
-resources of interest by targeting subjects or objects of given relations.
+Typically this query will be listing instances of target classes, although you might also catch resources of interest by targeting subjects or objects of given relations.
 
 ## Node labels
 
-This query is invoked for each of the URIs found by the node URIs and is parameterised over a single node URIs (ie, the
-`?iri` variable in this query is replaced by the IRIs found from the listing query, and the query is invoked once per
-such IRIs). The query should return all the labels that you want to assign to that node on the Cypher side. For instance,
+This query is invoked for each of the URIs found by the node URIs and is parameterised over a single node URIs (ie, the `?iri` variable in this query is replaced by the IRIs found from the listing query, and the query is invoked once per such IRIs). The query should return all the labels that you want to assign to that node on the Cypher side. For instance:
 
 ```sql
 #  The node list query must always project a ?label variable and must use the ?iri variable in the WHERE clause. 
@@ -116,22 +105,16 @@ The queries above will yield the following Cypher node:
   }: [ `Person`, `Employee`, `Resource` ]
 ```
 
-As you can see, there are values that are created implicitly: 
+As you can see, some values are created implicitly: 
 
-- every node has always an `iri` property. We need this to correctly process the RDF-defined 
-  relations (see below) and we think it can be useful to track the provenance URI for a node. This 
-	property is always indexed and has distinct values.
+- every node has always an `iri` property. We need this to correctly process the RDF-defined relations (see below) and we think it can be useful to track the provenance URI for a node. This property is always indexed and has distinct values.
   
-- every node has a always a default label. The predefined value fo this is `Resource`, but it can 
-  be changed by configuring a String bean `defaultNodeLabel` as ID. Again, we need this in order to 
-	find nodes by their IRI (the Cypher construct: `MATCH ( n: { id: $const }:Resource )` is very 
-	fast, not so when you try to match the label with `WHERE $myLabel IN LABELS (n)`).
-  
+- every node has a always a default label. The predefined value fo this is `Resource`, but it can be changed by configuring a String bean `defaultNodeLabel` as ID. Again, we need this in order to find nodes by their IRI (the Cypher construct: `MATCH ( n: { id: $const }:Resource )` is very fast, not so when you try to match the label with `WHERE $myLabel IN LABELS (n)`).
+
 
 **Notes**
 
-- If values are literals, you should expect reasonable conversions (e.g., RDF numbers => Cypher 
-	numbers). TODO: we plan to add a configuration option to define custom literal converters.  
+- If values are literals, you should expect reasonable conversions (e.g., RDF numbers => Cypher numbers). TODO: we plan to add a configuration option to define custom literal converters.  
     
 
 #  Relation mappings
@@ -140,8 +123,7 @@ Cypher relations between nodes are mapped from RDF in a similar way.
 
 ##  List of relations and their types
 
-Similarly to nodes, rdf2pg needs first a list of relations to be created. These must refer to their linking nodes
-by means of the node URIs (mapped earlier via the `iri` property). This is an example for the DBPedia people resources:
+Similarly to nodes, rdf2pg needs first a list of relations to be created. These must refer to their linking nodes by means of the node URIs (mapped earlier via the `iri` property). This is an example for the DBPedia people resources:
 
 ```sql
 #  You must always return a relation IRI, a relation type (IRI or string), the IRIs of the relation source and target.
@@ -174,15 +156,13 @@ SELECT DISTINCT ?iri ?type ?fromIri ?toIri
 
 As you can see, we need certain properties always reported after the `SELECT` keyword. Among these, we always need the relation URI, which has to be computed for straight (non reified) triples too.
 
-Similarly to nodes, relation URIs (i.e., `?iri`) are needed by rdf2pg in order to check for their 
-properties with the relation property query. Moreover, it is a good way to keep track of multiple 
-statements about the same subject/predicate/property.
+Similarly to nodes, relation URIs (i.e., `?iri`) are needed by rdf2pg to check for the relation properties with the relation property query. Moreover, it is a good way to keep track of multiple statements about the same subject/predicate/property.
 
 
 ## Relation properties
 
 As said above, this is similar to the nodes case. If there are relations with attached properties 
-on the RDF side, these will be defined by means of some RDF graph structure, which puts together 
+on the RDF side, these will be defined through some RDF graph structure, which puts together 
 multiple triples per relation.
 
 For example, if such relations are reified via the `rdf:` vocabulary: 
@@ -218,31 +198,17 @@ WHERE {
 }
 ```
 
-As above, `?name` is the property name that will be used for Cypher. If it is a URI, it will be 
-converted by an URI-identifier converter. `?value` is converted to Cypher following the same rules 
-described above.
-
+As above, `?name` is the property name that will be used for Cypher. If it is a URI, it will be converted by a URI-identifier converter. `?value` is converted to Cypher following the same rules described above.
 
 # Order of operations and mappings
 
-As [explained elsewhere](rdf2pg-Architecture#order-of-operations), all mapped nodes are created on 
-the PG side before any PG relation. Thanks to that, relation queries can reliably refer to the 
-same URIs used for nodes, and they will always match. This apply to nodes/relations spread 
-across different `ConfigItems`.
+As [explained elsewhere](rdf2pg-Architecture#order-of-operations), all mapped nodes are created on the PG side before any PG relation. Thanks to that, relation queries can reliably refer to the same URIs used for nodes, and they will always match. This apply to nodes/relations spread across different `ConfigItems`.
 
 
 # Unique URIs Constraints
+**The identifier SPARQL queries must return distinct results**. rdf2pg makes no effort to check or enforce for such uniqueness. As it is common, when you are sure that a given set of patterns grab unique tuples, you can avoid `DISTINCT`, which might make the query faster. Details about URI uniqueness are discussed in [issue #3][10].  
 
-**It is very important that the identifier SPARQL queries returns distinct results.** rdf2pg 
-makes no effort to check or enforce for such uniquess. As it is common, when you are sure that
-a given set of patterns grab unique tuples, you can avoid `DISTINCT`, which might make the 
-query faster. Details about URI uniquess are discussed in [issue #3][10].  
-
-Another approach to deal with this constraint in a simple (though not very efficient) way is to 
-first allow for duplicated nodes or relations, and then remove duplicates on the PG target (eg, by 
-using Cypher DELETE). URI-based duplicates generated by rdfp2g can be removed without problems, 
-since nodes/relations created from the same URIs are usually identical, due to the fact that their 
-properties/labels/types are created with the same SPARQL query, which is instantiated 
+Another approach to deal with this constraint in a simple (though not very efficient) way is to first allow for duplicated nodes or relations, and then remove duplicates on the PG target (eg, by using Cypher DELETE). URI-based duplicates generated by rdfp2g can be removed without problems, since nodes/relations created from the same URIs are usually identical, due to the fact that their properties/labels/types are created with the same SPARQL query, which is instantiated 
 with the same URI.
 
 [10]: https://github.com/Rothamsted/rdf2pg/issues/3
