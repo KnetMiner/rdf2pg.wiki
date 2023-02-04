@@ -1,8 +1,6 @@
 # Default labels
 
-Every PG node created by rdf2pg tools must have at least a default label, to which further labels 
-can be added. There a default value for such label, 'Resource', which can be changed by means of 
-the configuration property `defaultNodeLabel`: 
+Every PG node created by rdf2pg tools must have at least a default label, to which further labels can be added. There a default value for such label, 'Resource', which can be changed via the configuration property `defaultNodeLabel`: 
 
 ```xml
 <beans...>
@@ -16,10 +14,7 @@ the configuration property `defaultNodeLabel`:
 
 # ID Converters
 
-Labels, relation types and node/relation property names can be converted from URIs or literals. We 
-have a simple [default converter][10] that does that. You can define your own converter and 
-configure it via Spring, by using the beans named `nodeLabelIdConverter`, `relationIdConverter`, 
-`propertyIdConverter`. For instance:
+Labels, relation types and node/relation property names can be converted from URIs or literals. We have a simple [default converter][10] that does that. You can define your own converter and configure it via Spring, by using the beans named `nodeLabelIdConverter`, `relationIdConverter`, `propertyIdConverter`. For instance:
 
 ```xml
 <beans...>
