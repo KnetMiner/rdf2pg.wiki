@@ -4,13 +4,13 @@
 
 ## rdf2neo
 
-* [Latest Stable Release]()
-* [Latest Dev Release]()
+* [Latest Stable Release](https://knetminer.com/artifactory/repository/maven-releases/uk/ac/rothamsted/kg/rdf2neo-cli/5.1/rdf2neo-cli-5.1.zip)
+* [Latest Dev Release](https://knetminer.com/artifactory/repository/maven-snapshots/uk/ac/rothamsted/kg/rdf2neo-cli/5.1.1-SNAPSHOT/rdf2neo-cli-5.1.1-20240314.005032-1.zip)
 
 ## rdf2graphml
 
-* [Latest Stable Release]()
-* [Latest Dev Release]()
+* [Latest Stable Release](https://knetminer.com/artifactory/repository/maven-releases/uk/ac/rothamsted/kg/rdf2graphml-cli/5.1/rdf2graphml-cli-5.1.zip)
+* [Latest Dev Release](https://knetminer.com/artifactory/repository/maven-snapshots/uk/ac/rothamsted/kg/rdf2graphml-cli/5.1.1-SNAPSHOT/rdf2graphml-cli-5.1.1-20240314.005032-1.zip)
 
 ## Including rdf2pg tools in your project
 
