@@ -98,11 +98,11 @@ ex:john a schema:Person, schema:Employee;
 The queries above will yield the following Cypher node:
 
 ```javascript
-  { 
-    iri:"http://www.example.com/resources/john",
-    givenName: 'John',
-    familyName: 'Smith'
-  }: [ `Person`, `Employee`, `Resource` ]
+{ 
+  iri:"http://www.example.com/resources/john",
+  givenName: 'John',
+  familyName: 'Smith'
+}: [ `Person`, `Employee`, `Resource` ]
 ```
 
 As you can see, some values are created implicitly: 

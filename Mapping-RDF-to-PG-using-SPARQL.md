@@ -26,4 +26,4 @@ The reason for using the split of identifiers first and details afterwards depen
 [10]: https://devblast.com/b/url-uri-iri-urn
 
 ## Mapping Details
-General details about mapping can be found [here](Mapping-RDF-to-PG-using-SPARQL).
+General details about mapping can be found [here](Details-about-RDF-Mapping).
