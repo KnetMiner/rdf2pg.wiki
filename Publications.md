@@ -1,5 +1,7 @@
+## rdf2pg
+* [Paper on arxiv](https://arxiv.org/abs/2505.17498)
 
-# rdf2neo (inital rdf2pg project)
+## rdf2neo (inital project, from which rdf2pg evolved)
 
 * [Presentation][10] at the the [SWAT4LS workshop](http://www.swat4ls.org/). 
   * [Paper][20] in the proceedings.
