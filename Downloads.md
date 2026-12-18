@@ -4,13 +4,13 @@
 
 ## rdf2neo
 
-* [Latest Stable Release](https://artifactory.knetminer.com/public/uk/ac/rothamsted/kg/rdf2neo-cli/7.0.1/rdf2neo-cli-7.0.1.zip)
-* [Latest Dev Release](https://artifactory.knetminer.com/public/uk/ac/rothamsted/kg/rdf2neo-cli/7.0.2-SNAPSHOT/rdf2neo-cli-7.0.2-20261218.185621-24.zip)
+* [Latest Stable Release](https://artifactory.knetminer.com/public/uk/ac/rothamsted/kg/rdf2neo-cli/7.1/rdf2neo-cli-7.1.zip)
+* [Latest Dev Release](https://artifactory.knetminer.com/public/uk/ac/rothamsted/kg/rdf2neo-cli/7.1/rdf2neo-cli-7.1.zip)
 
 ## rdf2graphml
 
-* [Latest Stable Release](https://artifactory.knetminer.com/public/uk/ac/rothamsted/kg/rdf2graphml-cli/7.0.1/rdf2graphml-cli-7.0.1.zip)
-* [Latest Dev Release](https://artifactory.knetminer.com/public/uk/ac/rothamsted/kg/rdf2graphml-cli/7.0.2-SNAPSHOT/rdf2graphml-cli-7.0.2-20261218.185621-24.zip)
+* [Latest Stable Release](https://artifactory.knetminer.com/public/uk/ac/rothamsted/kg/rdf2graphml-cli/7.1/rdf2graphml-cli-7.1.zip)
+* [Latest Dev Release](https://artifactory.knetminer.com/public/uk/ac/rothamsted/kg/rdf2graphml-cli/7.1/rdf2graphml-cli-7.1.zip)
 
 ## Including rdf2pg tools in your project
 
